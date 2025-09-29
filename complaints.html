@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaints - Tanza TricGuard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>MUNICIPALITY OF TANZA</h1>
+      <p>Province of Cavite</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="apply.html">Apply Franchise</a>
+    <a href="renew.html">Renew Franchise</a>
+    <a href="complaints.html" class="active">Complaints</a>
+    <a href="toda.html">TODA Dashboard</a>
+    <a href="municipal.html">Municipal Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <h2>File a Complaint</h2>
+  <p>If you encountered issues with tricycle services, submit your complaint below. You can attach evidence to support your claim.</p>
+
+  <form>
+    <label>Full Name <small>(optional if anonymous)</small></label>
+    <input type="text" placeholder="Enter your name">
+
+    <label>Contact Number <small>(for updates, optional if anonymous)</small></label>
+    <input type="tel" placeholder="09xxxxxxxxx">
+
+    <label>Complaint Category</label>
+    <select required>
+      <option value="">-- Select Violation --</option>
+      <option>Overpricing</option>
+      <option>Reckless Driving</option>
+      <option>Colorum / Unregistered</option>
+      <option>Rude Behavior</option>
+      <option>Others</option>
+    </select>
+
+    <label>Location / Route</label>
+    <input type="text" placeholder="e.g., Biwas to Julugan">
+
+    <label>Complaint Details</label>
+    <textarea placeholder="Describe the incident in detail" required></textarea>
+
+    <label>Upload Evidence <small>(images, pdf, video)</small></label>
+    <input type="file" accept="image/*,.pdf,video/*">
+
+    <p style="font-size: 13px; color: #555; margin-top: 10px;">
+      Your personal information will remain confidential. 
+      A complaint reference number will be provided after submission.
+    </p>
+
+    <button type="submit">Submit Complaint</button>
+  </form>
+</main>
+</body>
+</html>

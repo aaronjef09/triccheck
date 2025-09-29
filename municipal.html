@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Municipal Dashboard — Tanza TricGuard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific enhancements (keeps your global style intact) */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 18px;
+    }
+    .top-bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .kpi-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .kpi {
+      background: linear-gradient(180deg,#ffffff,#f7fbff);
+      padding:14px;
+      border-radius:8px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.04);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-left:6px solid #0a3d62;
+    }
+    .kpi.small { border-left-width:4px; }
+    .kpi .label { font-size:13px; color:#556; }
+    .kpi .value { font-size:22px; font-weight:800; color:#0a3d62; }
+    .kpi .sub { font-size:12px; color:#7b8a93; margin-top:4px; }
+
+    /* layout */
+    .grid-main {
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    /* charts area */
+    .card {
+      background: #fff;
+      padding:14px;
+      border-radius:8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .chart-legend { display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+    .legend-item { display:flex; gap:8px; align-items:center; font-size:13px; color:#444; }
+    .legend-color { width:12px; height:12px; border-radius:3px; display:inline-block; }
+
+    /* simple bar chart (CSS-only) */
+    .bars { display:flex; gap:10px; align-items:end; height:120px; padding:12px 6px; }
+    .bars .bar { width:38px; border-radius:6px 6px 0 0; display:flex; align-items:flex-end; justify-content:center; color:#fff; font-size:12px; }
+    .bar-label { text-align:center; margin-top:8px; font-size:12px; color:#556; }
+
+    /* donut chart placeholder */
+    .donut { width:180px; height:180px; border-radius:50%; display:inline-block; position:relative; background: conic-gradient(#e74c3c 0 30%, #f1c40f 30% 60%, #3498db 60% 100%); }
+    .donut::after { content:""; position:absolute; left:35px; top:35px; width:110px; height:110px; background:#fff; border-radius:50%; }
+
+    /* tables */
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+    th, td { padding:8px 10px; border-bottom:1px solid #eef2f6; text-align:left; }
+    th { font-size:13px; color:#244; font-weight:700; background:transparent; }
+    tr:hover td { background:#fbfdff; }
+    .status { padding:6px 8px; border-radius:18px; font-weight:700; font-size:12px; display:inline-block; }
+    .status.pending { background:#fff4e5; color:#b35b00; }
+    .status.approved { background:#ecf8f1; color:#0b7a3b; }
+    .status.review { background:#eef2ff; color:#0b4d8a; }
+    .btn { border: none; background:#0a3d62; color:#fff; padding:8px 10px; border-radius:6px; cursor:pointer; font-weight:700; }
+    .btn.ghost { background:transparent; border:1px solid #e1e8ef; color:#0a3d62; }
+
+    /* sidebar widgets */
+    .widget { margin-bottom:12px; }
+    .toda-list { display:flex; flex-direction:column; gap:8px; }
+    .toda-item { background:#fff; padding:10px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; border-left:4px solid #f1c40f; }
+    .small-note { font-size:13px; color:#556; }
+
+    /* responsiveness */
+    @media (max-width:1000px) {
+      .kpi-grid { grid-template-columns:repeat(2,1fr); }
+      .grid-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img src="logo.png" alt="Tanza Logo" />
+      <div>
+        <h1>MUNICIPALITY OF TANZA</h1>
+        <p style="margin:0;font-size:12px;color:#dce7f5">TricGuard — Municipal Control Panel</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="apply.html">Apply Franchise</a>
+      <a href="renew.html">Renew Franchise</a>
+      <a href="complaints.html">Complaints</a>
+      <a href="toda.html">TODA Dashboard</a>
+      <a href="municipal.html" class="active">Municipal Dashboard</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- TOP BAR: date filters & quick actions -->
+    <div class="top-bar">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div style="font-weight:800;color:#0a3d62">Municipal Dashboard</div>
+        <div class="small-note">Showing consolidated data: applications, renewals, inspections, complaints, TODA activity</div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <label style="font-size:13px;color:#444">From</label>
+        <input type="date" />
+        <label style="font-size:13px;color:#444">To</label>
+        <input type="date" />
+        <button class="btn">Filter</button>
+        <button class="btn ghost" title="Export CSV">Export</button>
+        <button class="btn ghost" title="Print">Print</button>
+      </div>
+    </div>
+
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div>
+          <div class="label">Total Registered Units</div>
+          <div class="value">1,900</div>
+          <div class="sub">Active: 1,800 · Inactive: 100</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:#7b8a93">As of: Sep 08, 2025</div>
+        </div>
+      </div>
+
+      <div class="kpi">
+        <div>
+          <div class="label">Pending Applications</div>
+          <div class="value">50</div>
+          <div class="sub">Requires inspection / docs</div>
+        </div>
+        <div style="min-width:80px;text-align:right">
+          <button class="btn ghost">View</button>
+        </div>
+      </div>
+
+      <div class="kpi">
+        <div>
+          <div class="label">Complaints (Month)</div>
+          <div class="value">75</div>
+          <div class="sub">Open: 18 · Resolved: 57</div>
+        </div>
+        <div style="text-align:right">
+          <button class="btn ghost">Open Cases</button>
+        </div>
+      </div>
+
+      <div class="kpi">
+        <div>
+          <div class="label">Scheduled Inspections (Today)</div>
+          <div class="value">34</div>
+          <div class="sub">Inspections / pickups</div>
+        </div>
+        <div style="text-align:right">
+          <button class="btn">Run Schedule</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <div class="grid-main">
+
+      <!-- LEFT: charts + tables (main workspace) -->
+      <div>
+
+        <!-- Applications trend & complaints breakdown -->
+        <div class="card" style="display:flex;gap:18px;align-items:center;">
+          <div style="flex:1;">
+            <h3 style="margin:0 0 8px 0;color:#0a3d62">Applications Trend (Last 8 weeks)</h3>
+            <div class="bars" aria-hidden="true">
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:40px;background:#0a3d62">40</div>
+                <div class="bar-label">W1</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:60px;background:#0a3d62">60</div>
+                <div class="bar-label">W2</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:80px;background:#0a3d62">80</div>
+                <div class="bar-label">W3</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:55px;background:#0a3d62">55</div>
+                <div class="bar-label">W4</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:95px;background:#0a3d62">95</div>
+                <div class="bar-label">W5</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:70px;background:#0a3d62">70</div>
+                <div class="bar-label">W6</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:100px;background:#0a3d62">100</div>
+                <div class="bar-label">W7</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="bar" style="height:85px;background:#0a3d62">85</div>
+                <div class="bar-label">W8</div>
+              </div>
+            </div>
+            <div style="margin-top:8px;font-size:13px;color:#6b7280">Trend gives quick view of application flow to help allocate inspection resources.</div>
+          </div>
+
+          <div style="width:220px; text-align:center;">
+            <h4 style="margin:0 0 10px 0;">Complaints by Category</h4>
+            <div style="display:flex;justify-content:center;align-items:center;">
+              <div class="donut" aria-hidden="true"></div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><span class="legend-color" style="background:#e74c3c"></span> Overpricing (30%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#f1c40f"></span> Reckless (30%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#3498db"></span> Colorum (40%)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Applications table -->
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px 0;color:#0a3d62">Pending Applications</h3>
+          <table role="table" aria-label="Pending applications">
+            <thead>
+              <tr><th>App No</th><th>Owner</th><th>TODA</th><th>Appt Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TANZA-2025-045</td>
+                <td>Aaron Barcega</td>
+                <td>Poblacion - Amaya</td>
+                <td>Sep 12, 2025</td>
+                <td><span class="status pending">For Inspection</span></td>
+                <td><button class="btn ghost">Assign</button></td>
+              </tr>
+              <tr>
+                <td>TANZA-2025-046</td>
+                <td>Maria Santos</td>
+                <td>Poblacion - Julugan</td>
+                <td>Sep 13, 2025</td>
+                <td><span class="status review">Docs to Verify</span></td>
+                <td><button class="btn">View</button></td>
+              </tr>
+              <tr>
+                <td>TANZA-2025-047</td>
+                <td>Jose Dela Cruz</td>
+                <td>Poblacion - Paradahan</td>
+                <td>Sep 14, 2025</td>
+                <td><span class="status pending">Scheduled</span></td>
+                <td><button class="btn ghost">Reschedule</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Recent Complaints -->
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px 0;color:#0a3d62">Recent Complaints</h3>
+          <table>
+            <thead>
+              <tr><th>Ref No</th><th>Complainant</th><th>Concern</th><th>Barangay</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>COMP-2025-123</td>
+                <td>Maria Santos</td>
+                <td>Overpricing</td>
+                <td>Julugan</td>
+                <td>Sep 06, 2025</td>
+                <td><span class="status approved">Under Verification</span></td>
+              </tr>
+              <tr>
+                <td>COMP-2025-120</td>
+                <td>Anonymous</td>
+                <td>Reckless Driving</td>
+                <td>Amaya I</td>
+                <td>Sep 04, 2025</td>
+                <td><span class="status pending">Assigned</span></td>
+              </tr>
+              <tr>
+                <td>COMP-2025-119</td>
+                <td>Juan Dela</td>
+                <td>Colorum</td>
+                <td>Paradahan</td>
+                <td>Sep 03, 2025</td>
+                <td><span class="status approved">Closed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: sidebar — TODA list, routes, quick actions -->
+      <aside>
+
+        <div class="card widget">
+          <h4 style="margin:0 0 8px 0;color:#0a3d62">Today's Inspections</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>9:00 AM</strong><div class="small-note">TANZA-2025-012 — Julugan</div></div>
+              <button class="btn ghost">Start</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>10:30 AM</strong><div class="small-note">TANZA-2025-021 — Amaya</div></div>
+              <button class="btn ghost">Start</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>1:00 PM</strong><div class="small-note">TANZA-2025-032 — Paradahan</div></div>
+              <button class="btn ghost">Start</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card widget">
+          <h4 style="margin:0 0 8px 0;color:#0a3d62">Top TODA Presidents</h4>
+          <div class="toda-list">
+            <div class="toda-item">
+              <div><strong>Aaron J. Barcega</strong><div class="small-note">130 drivers</div></div>
+              <div><button class="btn ghost">View</button></div>
+            </div>
+            <div class="toda-item">
+              <div><strong>John A. Cortes</strong><div class="small-note">120 drivers</div></div>
+              <div><button class="btn ghost">View</button></div>
+            </div>
+            <div class="toda-item">
+              <div><strong>J. Zedrick De Luna</strong><div class="small-note">85 drivers</div></div>
+              <div><button class="btn ghost">View</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card widget">
+          <h4 style="margin:0 0 8px 0;color:#0a3d62">Route Breakdown</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="small-note">Poblacion — Amaya</div><div class="small-note">520</div></div>
+            <div style="display:flex;justify-content:space-between"><div class="small-note">Poblacion — Julugan</div><div class="small-note">480</div></div>
+            <div style="display:flex;justify-content:space-between"><div class="small-note">Paradahan</div><div class="small-note">260</div></div>
+          </div>
+        </div>
+
+        <div class="card widget">
+          <h4 style="margin:0 0 8px 0;color:#0a3d62">Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn">Assign Pending</button>
+            <button class="btn ghost">Export Reports</button>
+            <button class="btn ghost">Manage TODA</button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div> <!-- grid-main -->
+
+    <!-- FOOTNOTES / NOTES -->
+    <div style="margin-top:18px;font-size:13px;color:#556">
+      <strong>Notes:</strong> This dashboard centralizes data for the Municipal Tricycle Regulatory Office (MTRO): registrations, renewals, manual inspections schedule, complaint tracking, TODA management, and operational KPIs. Buttons are placeholders for integration with backend task flows (assign, export, print, start inspection).
+    </div>
+
+  </div> <!-- container -->
+</body>
+</html>

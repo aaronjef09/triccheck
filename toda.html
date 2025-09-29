@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODA Dashboard - Tanza TricGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .dashboard-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0a3d62;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section h3 {
+      margin-bottom: 10px;
+      color: #0a3d62;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f9fbfd;
+      color: #0a3d62;
+    }
+    .btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      background: #0a3d62;
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn:hover {
+      background: #08314e;
+    }
+    .btn-secondary {
+      background: #f1c40f;
+      color: #0a3d62;
+    }
+    .btn-secondary:hover {
+      background: #d4a90d;
+    }
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .status-pending { background: #fff4e5; color: #b35b00; }
+    .status-review { background: #eef2ff; color: #0b4d8a; }
+    .status-complete { background: #ecf8f1; color: #0b7a3b; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>MUNICIPALITY OF TANZA</h1>
+      <p>Province of Cavite</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="apply.html">Apply Franchise</a>
+    <a href="renew.html">Renew Franchise</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="toda.html" class="active">TODA Dashboard</a>
+    <a href="municipal.html">Municipal Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <div class="dashboard-container">
+    <h2>TODA President Dashboard</h2>
+
+    <!-- Driver List Section -->
+    <div class="section">
+      <h3>Drivers Under Your TODA</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Driver Name</th>
+            <th>Plate Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Juan Dela Cruz</td>
+            <td>ABC-123</td>
+            <td><span class="status-badge status-complete">Active</span></td>
+            <td>
+              <button class="btn btn-secondary">Renew</button>
+              <button class="btn">Complaint</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Pedro Santos</td>
+            <td>XYZ-456</td>
+            <td><span class="status-badge status-pending">Pending Renewal</span></td>
+            <td>
+              <button class="btn btn-secondary">Renew</button>
+              <button class="btn">Complaint</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Application Status Section -->
+    <div class="section">
+      <h3>Application & Renewal Status</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Driver Name</th>
+            <th>Type</th>
+            <th>Date Filed</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Juan Dela Cruz</td>
+            <td>Renewal</td>
+            <td>Sep 05, 2025</td>
+            <td><span class="status-badge status-review">Under Review</span></td>
+          </tr>
+          <tr>
+            <td>Pedro Santos</td>
+            <td>Application</td>
+            <td>Sep 06, 2025</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Complaint Status Section -->
+    <div class="section">
+      <h3>Complaint Status</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Ref No</th>
+            <th>Driver</th>
+            <th>Complaint</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>COMP-2025-120</td>
+            <td>Pedro Santos</td>
+            <td>Overpricing</td>
+            <td><span class="status-badge status-review">Under Review</span></td>
+          </tr>
+          <tr>
+            <td>COMP-2025-122</td>
+            <td>Juan Dela Cruz</td>
+            <td>Reckless Driving</td>
+            <td><span class="status-badge status-complete">Resolved</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

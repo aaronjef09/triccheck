@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renew Franchise - Tanza TricGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Booking form styling */
+    .booking-form {
+      max-width: 650px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .form-section {
+      margin-bottom: 20px;
+    }
+    .form-section h3 {
+      margin: 0 0 10px 0;
+      color: #0a3d62;
+    }
+    /* Popup modal styling */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .modal:target {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      text-align: center;
+    }
+    .modal-content h3 { color:#0a3d62; margin-bottom:10px; }
+    .modal-content ul {
+      text-align: left;
+      margin: 10px 0;
+      padding-left: 20px;
+      color: #444;
+    }
+    .close-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: #0a3d62;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    /* New rule for left-aligning the list within the modal */
+    .modal-content ol {
+        text-align: left;
+        padding-left: 20px; /* Ensure space for numbers */
+        margin: 10px auto;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>MUNICIPALITY OF TANZA</h1>
+      <p>Province of Cavite</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="apply.html">Apply Franchise</a>
+    <a href="renew.html" class="active">Renew Franchise</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="toda.html">TODA Dashboard</a>
+    <a href="municipal.html">Municipal Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Renew Tricycle Franchise</h2>
+  <div class="booking-form">
+    <form>
+      <div class="form-section">
+        <h3>Franchise Information</h3>
+        <label>Franchise Number</label>
+        <input type="text" required>
+        <label>Plate Number</label>
+        <input type="text" required>
+        <label>Owner's Name</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-section">
+        <h3>Schedule Appointment</h3>
+        <label>Date</label>
+        <input type="date" required>
+        <label>Time Slot</label>
+        <select required>
+          <option value="">-- Select Time --</option>
+          <option>8:00 - 10:00 AM</option>
+          <option>10:00 - 12:00 PM</option>
+          <option>1:00 - 3:00 PM</option>
+          <option>3:00 - 5:00 PM</option>
+        </select>
+      </div>
+
+      <a href="#popup" class="btn">Book Appointment</a>
+    </form>
+  </div>
+</main>
+
+<!-- MODAL POPUP - Updated with Renewal Requirements -->
+<div id="popup" class="modal">
+  <div class="modal-content">
+    <h3>Franchise Renewal Requirements</h3>
+    <p>Please prepare the following documents before your scheduled visit for **RENEWAL OF FRANCHISE**:</p>
+    <!-- Updated List of Requirements - Removed centering classes for strict left alignment -->
+    <ol class="list-decimal list-inside space-y-1 text-sm text-gray-800">
+      <li>**Authorization of TODA**</li>
+      <li>**Driver's License (professional)** with ID picture 1x1 or 2x2</li>
+      <li>**Certificate of Registration & Official Receipt** (OR/CR)</li>
+      <li>**Latest Special Authority**</li>
+      <li>**Inspection of Tricycle** (Bring the unit for physical inspection)</li>
+    </ol>
+    <a href="#" class="close-btn">Understood</a>
+  </div>
+</div>
+
+</body>
+</html>

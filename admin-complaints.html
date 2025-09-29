@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Manage Complaints</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f9fbfd;
+      color: #0a3d62;
+    }
+    .status-select {
+      padding: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .remarks-box {
+      width: 100%;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+    .save-btn {
+      margin-top: 5px;
+      padding: 5px 10px;
+      background: #0a3d62;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .save-btn:hover {
+      background: #08314e;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>MUNICIPALITY OF TANZA</h1>
+      <p>Province of Cavite</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="municipal.html">Municipal Dashboard</a>
+    <a href="admin-complaints.html" class="active">Manage Complaints</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Manage Complaints</h2>
+  <div class="admin-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Ref No</th>
+          <th>Complainant</th>
+          <th>Category</th>
+          <th>Date Filed</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>COMP-2025-123</td>
+          <td>Maria Santos</td>
+          <td>Overpricing</td>
+          <td>Sep 06, 2025</td>
+          <td>
+            <select class="status-select">
+              <option>Pending</option>
+              <option selected>Under Review</option>
+              <option>Action Taken</option>
+              <option>Resolved</option>
+            </select>
+          </td>
+          <td>
+            <textarea class="remarks-box" rows="2" placeholder="Add remarks here..."></textarea>
+          </td>
+          <td>
+            <button class="save-btn">Save</button>
+          </td>
+        </tr>
+        <tr>
+          <td>COMP-2025-124</td>
+          <td>Anonymous</td>
+          <td>Reckless Driving</td>
+          <td>Sep 07, 2025</td>
+          <td>
+            <select class="status-select">
+              <option selected>Pending</option>
+              <option>Under Review</option>
+              <option>Action Taken</option>
+              <option>Resolved</option>
+            </select>
+          </td>
+          <td>
+            <textarea class="remarks-box" rows="2" placeholder="Add remarks here..."></textarea>
+          </td>
+          <td>
+            <button class="save-btn">Save</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

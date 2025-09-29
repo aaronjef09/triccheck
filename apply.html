@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Franchise - Tanza TricGuard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* General Inter Font */
+        html { font-family: 'Inter', sans-serif; }
+        
+        /* Main Container Styling */
+        .booking-form {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Custom Styles for Form Replication (Mimicking the image) */
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 10pt;
+        }
+
+        .form-row label {
+            width: 150px;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+        
+        .form-row .separator {
+            margin: 0 5px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Styling inputs to look like underlined fields on a physical form */
+        .form-row input, .form-row select {
+            flex-grow: 1;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 2px 5px;
+            background-color: transparent; /* Ensures background is clear */
+            outline: none;
+            font-size: 10pt;
+        }
+        
+        /* Specific multi-part input styling */
+        .input-group {
+            flex-grow: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-part {
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        .input-part input {
+            width: 98%; 
+            text-align: center;
+            padding: 0;
+            margin-bottom: 2px;
+        }
+        
+        .input-part span {
+            font-size: 8pt; 
+            display: block; 
+            color: #666;
+        }
+
+        /* Radio button section alignment */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            padding-left: 20px;
+            margin-top: 5px;
+            font-size: 10pt;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        
+        /* PDF Print Styles (CRITICAL for matching form look) */
+        @media print {
+            /* Added: Set A4 paper size and tight margins */
+            @page {
+                size: A4;
+                margin: 0.5cm; /* Reduced margin for single-page fit */
+            }
+            
+            /* 1. Hide interactive elements and navigation */
+            header, nav, footer, #submitFormButton, .modal, h2, .appointment-section, hr {
+                display: none !important;
+            }
+
+            /* 2. Reset page structure for a clean sheet */
+            body {
+                padding: 0;
+                margin: 0;
+                color: #000;
+                background-color: white;
+            }
+            
+            /* 3. Make the form take up the full print width */
+            .booking-form {
+                max-width: 100%;
+                box-shadow: none !important;
+                padding: 10px; /* Reduced padding for more space */
+                border-radius: 0;
+                margin: 0;
+            }
+
+            /* 4. Ensure inputs are flat but lines remain visible */
+            .form-row input, .form-row select, .input-part input {
+                border-bottom: 1px solid #000 !important; /* Force black line on print */
+                background-color: transparent !important;
+                /* Optional: remove any padding/margins that mess up alignment */
+                padding-bottom: 0 !important;
+            }
+
+            /* 5. Ensure sections do not break across pages */
+            .form-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Navigation (Using Tailwind classes) -->
+<header class="bg-[#0a3d62] text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <!-- Mock Logo Placeholder -->
+            <div class="bg-white p-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#0a3d62]" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-8a1 1 0 112 0v3a1 1 0 11-2 0v-3z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold">MUNICIPALITY OF TANZA</h1>
+                <p class="text-xs -mt-1 opacity-80">Province of Cavite</p>
+            </div>
+        </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="apply.html">Apply Franchise</a>
+    <a href="renew.html" class="active">Renew Franchise</a>
+    <a href="complaints.html">Complaints</a>
+  </nav>
+    </div>
+</header>
+
+<main class="py-10">
+    <h2 class="text-center text-3xl font-extrabold text-[#0a3d62] mb-6">Tricycle Franchise Application</h2>
+    <div class="booking-form border border-gray-200">
+        
+        <!-- HEADER BLOCK - Visually Matching the Image -->
+        <div class="text-center mb-6">
+            <p class="m-0 text-xs text-gray-700">Republic of the Philippines</p>
+            <p class="m-0 text-xs text-gray-700">Province of Cavite</p>
+            <p class="m-0 font-extrabold text-sm text-gray-800 mb-4">MUNICIPALITY OF TANZA</p>
+            <h3 class="m-0 text-lg font-extrabold tracking-wider text-gray-900">TRICYCLE FRANCHISING REGULATORY COMMITTEE</h3>
+            <h3 class="m-0 text-lg font-extrabold tracking-wider text-gray-900 mt-1">APPLICATION FORM</h3>
+        </div>
+
+        <form id="franchiseApplicationForm" onsubmit="return false;">
+            
+            <!-- NAME OF APPLICANT -->
+            <div class="form-row">
+                <label>NAME OF APPLICANT</label>
+                <div class="separator">:</div>
+                <div class="input-group">
+                    <div class="input-part">
+                        <input type="text" name="family_name" placeholder="" required>
+                        <span>(Family Name)</span>
+                    </div>
+                    <div class="input-part">
+                        <input type="text" name="given_name" placeholder="" required>
+                        <span>(Given Name)</span>
+                    </div>
+                    <div class="input-part">
+                        <input type="text" name="middle_name" placeholder="">
+                        <span>(Middle Name)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="form-row">
+                <label>ADDRESS</label>
+                <div class="separator">:</div>
+                <input type="text" name="address" placeholder="" required>
+            </div>
+
+            <!-- CONTACT NOS -->
+            <div class="form-row">
+                <label>CONTACT NOS</label>
+                <div class="separator">:</div>
+                <div class="input-group">
+                    <label style="width: 50px; text-align: right;">Tel. No.</label>
+                    <input type="tel" name="tel_no" placeholder="">
+                    <label style="width: 50px; text-align: right;">Cel No.</label>
+                    <input type="tel" name="cel_no" placeholder="" required>
+                </div>
+            </div>
+
+            <!-- OCCUPATION -->
+            <div class="form-row">
+                <label>OCCUPATION</label>
+                <div class="separator">:</div>
+                <input type="text" name="occupation" placeholder="" required>
+            </div>
+
+            <!-- ROUTE -->
+            <div class="form-row mb-6">
+                <label>ROUTE</label>
+                <div class="separator">:</div>
+                <select name="route" required class="cursor-pointer">
+                    <option value="">-- Select TODA/Route --</option>
+                    <option>BIWAS)</option>
+                    <option>PARADAHAN</option>
+                    <option>BIGA</option>
+                </select>
+            </div>
+
+            <!-- TYPE OF OWNERSHIP -->
+            <div class="form-section mb-6">
+                <label class="block font-medium mb-1 text-sm">TYPE OF OWNERSHIP</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="single" name="ownership" value="Single Proprietorship" required>
+                        <label for="single">Single Proprietorship</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="cooperative" name="ownership" value="Cooperative">
+                        <label for="cooperative">Cooperative</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="corporation" name="ownership" value="Corporation">
+                        <label for="corporation">Corporation</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NO. OF UNITS APPLIED FOR -->
+            <div class="form-row mb-6">
+                <label>NO. OF UNITS APPLIED FOR</label>
+                <div class="separator">:</div>
+                <input type="number" name="units_applied" value="1" min="1" required class="!w-[50px] !text-center flex-grow-0">
+                <div class="flex-grow"></div> <!-- spacer -->
+            </div>
+            
+            <!-- DESCRIPTION OF READY UNITS -->
+            <label class="block font-medium mb-3 text-sm">DESCRIPTION OF READY UNITS:</label>
+            
+            <div class="form-row pl-5">
+                <label class="!w-[130px]">MAKE</label>
+                <div class="separator">:</div>
+                <input type="text" name="make" placeholder="" required>
+            </div>
+            
+            <div class="form-row pl-5">
+                <label class="!w-[130px]">MOTOR NO</label>
+                <div class="separator">:</div>
+                <input type="text" name="motor_no" placeholder="" required>
+            </div>
+
+            <div class="form-row pl-5">
+                <label class="!w-[130px]">CHASSIS NO</label>
+                <div class="separator">:</div>
+                <input type="text" name="chassis_no" placeholder="" required>
+            </div>
+
+            <div class="form-row pl-5 mb-8">
+                <label class="!w-[130px]">PLATE NO</label>
+                <div class="separator">:</div>
+                <input type="text" name="plate_no" placeholder="" required>
+            </div>
+            
+            <!-- UNDERTAKING CLAUSE -->
+            <div class="px-2 py-3 bg-gray-50 border border-gray-200 rounded-md mb-12">
+                <p class="text-[9pt] leading-normal text-gray-700">
+                    I HEREBY CERTIFY that all information given above, as well as the information contained in the attachment to this application are true and correct. I acknowledge also that my misrepresentation on my part may be ground for the disapproval and/or revocation of the municipal authority may be granted.
+                </p>
+            </div>
+
+            <!-- Signature Area -->
+            <div class="flex justify-between items-end text-sm mt-10">
+                <div class="flex-basis-2/5">
+                    <input type="text" name="tanzacavite_date" style="border: none; border-bottom: 1px solid #333; width: 80%; padding-bottom: 2px;" placeholder="Tanza, Cavite / Date of Application">
+                    <p class="text-[8pt] text-gray-500 mt-1">Place and Date</p>
+                </div>
+                <div class="text-center flex-basis-2/5">
+                    <div class="h-10 border-b border-black w-full mb-1"></div>
+                    <label class="block font-bold">Signature of Applicant</label>
+                </div>
+            </div>
+
+            <hr class="my-8 border-gray-200 appointment-section">
+
+            <!-- APPOINTMENT SCHEDULING (Hidden during Print) -->
+            <div class="appointment-section">
+                <h3 class="text-xl font-semibold text-[#0a3d62] mb-4">Schedule Appointment for Physical Inspection</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Date</label>
+                        <input type="date" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Time Slot</label>
+                        <select class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
+                            <option value="">-- Select Time --</option>
+                            <option>8:00 - 10:00 AM</option>
+                            <option>10:00 - 12:00 PM</option>
+                            <option>1:00 - 3:00 PM</option>
+                            <option>3:00 - 5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitFormButton" class="w-full mt-6 bg-amber-500 hover:bg-amber-600 text-[#0a3d62] font-extrabold py-3 rounded-lg shadow-lg transition duration-200" onclick="handleSubmission()">
+                    Submit & Generate Printable Form
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- MODAL POPUP (Hidden during Print) -->
+<div id="popup" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+  <div class="modal-content bg-white p-8 rounded-xl max-w-sm shadow-2xl text-center transform scale-100 transition-all">
+    <h3 class="text-2xl font-bold text-[#0a3d62] mb-3">Appointment Scheduled!</h3>
+    <p class="text-gray-700 mb-4">
+        Your application is submitted. Before your physical inspection appointment, **please prepare the following requirements and generate your PDF form**.
+    </p>
+    <p class="font-semibold text-red-600 mb-2">Requirements Checklist:</p>
+    
+    <ol class="text-left list-decimal list-inside space-y-1 mx-auto max-w-xs text-sm text-gray-800">
+        <li>**Barangay Clearance**</li>
+        <li>**Voter's ID or Voter's Registration Record**</li>
+        <li>**Picture 1x1 or 2x2** (2 copies)</li>
+        <li>**Driver's License (professional)** with ID picture 1x1 or 2x2</li>
+        <li>**OR/CR of motor vehicle / Sales Invoice**</li>
+        <li>**Certification from TODA Officers**</li>
+        <li>**Certification of cancellation/dropping** from other municipality (if applicable)</li>
+        <li>**Deed of Sale**</li>
+        <li>**Application Form** (the PDF you generate)</li>
+        <li>**Physical Inspection of Tricycle** (bring the unit)</li>
+    </ol>
+    
+    <p class="font-semibold text-red-600 mt-4 mb-2">Instructions to Generate PDF:</p>
+    <ul class="text-left mx-auto max-w-xs space-y-2 mb-6 text-gray-700">
+      <li class="flex items-start">
+        <span class="mr-2 text-[#0a3d62] font-bold">1.</span>
+        Click the **"Print Form"** button below.
+      </li>
+      <li class="flex items-start">
+        <span class="mr-2 text-[#0a3d62] font-bold">2.</span>
+        In the browser's print dialog, select **"Save as PDF"** or **"Microsoft Print to PDF"** as the Destination/Printer.
+      </li>
+      <li class="flex items-start">
+        <span class="mr-2 text-[#0a3d62] font-bold">3.</span>
+        **Print and bring the filled-out form** (Requirement #9) along with the other required documents.
+      </li>
+    </ul>
+
+    <button onclick="window.print()" class="close-btn mt-6 w-full py-2 bg-[#0a3d62] text-white font-bold rounded-lg hover:bg-blue-800 transition duration-150">
+        Print Form
+    </button>
+    <button onclick="document.getElementById('popup').classList.add('hidden')" class="text-sm text-gray-500 mt-3 hover:text-gray-800">
+        Close
+    </button>
+  </div>
+</div>
+
+<script>
+    // Function to handle form submission and trigger the modal/print process
+    function handleSubmission() {
+        const form = document.getElementById('franchiseApplicationForm');
+        
+        // Use the native checkValidity method for HTML5 form validation
+        if (form.checkValidity()) {
+            // Show the modal
+            document.getElementById('popup').classList.remove('hidden');
+            document.getElementById('popup').classList.add('flex');
+            
+            // Note: We intentionally DO NOT call event.preventDefault() 
+            // on the form, since it's using a button with an onclick handler 
+            // for the submission process.
+        } else {
+            // If validation fails, trigger native browser validation UI
+            form.reportValidity();
+        }
+    }
+</script>
+</body>
+</html>
